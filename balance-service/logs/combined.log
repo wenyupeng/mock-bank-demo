@@ -1,0 +1,38 @@
+{"level":"info","message":"Starting application..."}
+{"level":"info","message":"Starting application..."}
+{"level":"info","message":"Starting application..."}
+{"level":"error","message":"Error creating balance for account ACC-1001: Balance validation failed: date: Path `date` is required."}
+{"level":"info","message":"Balance for account ACC-1001 updated"}
+{"level":"info","message":"Balance for account ACC-1001 found"}
+{"level":"info","message":"Balance for account ACC-1001 found"}
+{"level":"info","message":"Balance for account ACC-1001 found"}
+{"level":"error","message":"Error creating balance for account ACC-1002: Balance validation failed: date: Path `date` is required."}
+{"level":"error","message":"Balance for account ACC-1002 not found"}
+{"level":"info","message":"Balance for account ACC-1001 found"}
+{"level":"info","message":"GET /transaction?accountId=ACC-1001"}
+{"level":"info","message":"POST /transaction"}
+{"level":"info","message":"Account not found for transaction: [object Object]"}
+{"level":"info","message":"Balance for account ACC-1001 found"}
+{"level":"info","message":"GET /transaction?accountId=ACC-1001"}
+{"level":"info","message":"GET /transaction?accountId=ACC-1001"}
+{"level":"info","message":"POST /transaction"}
+{"level":"info","message":"Account not found for transaction: [object Object]"}
+{"level":"info","message":"Starting application..."}
+{"level":"info","message":"Starting application..."}
+{"level":"info","message":"Starting application..."}
+{"level":"info","message":"Balance for account ACC-1001 found"}
+{"level":"info","message":"Balance for account ACC-1001 found"}
+{"level":"info","message":"Balance for account ACC-1001 created"}
+{"level":"info","message":"Balance for account ACC-1002 created"}
+{"level":"info","message":"Balance for account ACC-1002 found"}
+{"level":"info","message":"Balance for account ACC-1002 found"}
+{"level":"info","message":"Balance for account ACC-1001 found"}
+{"level":"info","message":"GET /transaction?accountId=ACC-1001"}
+{"level":"info","message":"GET /transaction?accountId=ACC-1001"}
+{"level":"info","message":"POST /transaction"}
+{"level":"info","message":"Transaction created: {\n  transactionId: '9ac4b639-2386-4ad6-9d75-2cd0b786edd5',\n  transactionType: 'transfer',\n  transactionAmount: 1003,\n  transactionDate: 2026-05-23T13:31:46.233Z,\n  fromAccountId: 'ACC-1001',\n  toAccountId: 'ACC-1002',\n  status: 'pending',\n  _id: new ObjectId('6a11ac423cd73ddcd081d1fd'),\n  __v: 0\n}"}
+{"level":"info","message":"Transaction status updated: {\n  transactionId: '9ac4b639-2386-4ad6-9d75-2cd0b786edd5',\n  transactionType: 'transfer',\n  transactionAmount: 1003,\n  transactionDate: 2026-05-23T13:31:46.233Z,\n  fromAccountId: 'ACC-1001',\n  toAccountId: 'ACC-1002',\n  status: 'completed',\n  _id: new ObjectId('6a11ac423cd73ddcd081d1fd'),\n  __v: 0\n}"}
+{"level":"info","message":"Balance for account ACC-1001 found"}
+{"level":"info","message":"GET /transaction?accountId=ACC-1001"}
+{"level":"info","message":"Balance for account ACC-1002 found"}
+{"level":"info","message":"Balance for account ACC-1002 found"}

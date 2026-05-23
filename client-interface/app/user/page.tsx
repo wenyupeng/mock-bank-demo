@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 export default function UserPage() {
     const [userName, setUserName] = useState('');
@@ -25,6 +26,9 @@ export default function UserPage() {
             <div className="flex flex-col items-center justify-center min-h-screen py-2 bg-black-100">
                 <h1 className="text-4xl font-bold mb-4">User Page</h1>
                 <p className="text-lg mb-8">Welcome to the user page!</p>
+                <Link href="/banking" className="mb-6 text-blue-500 underline">
+                    Open banking workspace
+                </Link>
                 <input
                     type="text"
                     placeholder="Enter user name"

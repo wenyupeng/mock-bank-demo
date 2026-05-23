@@ -6,7 +6,7 @@ const transactionRoute = Router();
 
 // GET /transaction/:transactionId
 transactionRoute.get('/:transactionId', async (req: Request, res: Response) => {
-    const transactionId = req.params.transactionId;
+    const transactionId = String(req.params.transactionId);
     logInfo(`GET /transaction/${transactionId}`);
 
     if (!transactionId) {
@@ -15,6 +15,9 @@ transactionRoute.get('/:transactionId', async (req: Request, res: Response) => {
 
     try {
         const transaction = await getTransactionById(transactionId);
+        if (!transaction) {
+            return res.status(404).json({ message: "Transaction not found" });
+        }
         res.status(200).json(transaction);
     } catch (error: any) {
         logError(error.message);
@@ -54,7 +57,7 @@ transactionRoute.post('/', async (req: Request, res: Response) => {
         res.status(201).json(newTransaction);
     } catch (error: any) {
         logError(error.message);
-        res.status(500).json({ message: "Internal Server Error" });
+        res.status(400).json({ message: error.message });
     }
 });
 

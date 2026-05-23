@@ -21,10 +21,18 @@ balanceRoute.get("/", async (req: Request, res: Response) => {
 
 balanceRoute.post("/", async (req: Request, res: Response) => {
     const { accountId, amount } = req.body;
+    const balanceAmount = Number(amount);
     const date = new Date();
 
+    if (!accountId || !Number.isFinite(balanceAmount)) {
+        return res.status(400).json({ error: "Account ID and valid amount are required" });
+    }
+
     try {
-        const balance = await createBalance(accountId, amount, date);
+        const balance = await createBalance(accountId, balanceAmount, date);
+        if (!balance) {
+            return res.status(500).json({ error: "Balance creation failed" });
+        }
         res.status(201).json({ balance });
     } catch (error: any) {
         res.status(500).json({ error: error.message });
@@ -33,10 +41,18 @@ balanceRoute.post("/", async (req: Request, res: Response) => {
 
 balanceRoute.put("/", async (req: Request, res: Response) => {
     const { accountId, amount } = req.body;
+    const balanceAmount = Number(amount);
     const updateDate = new Date();
 
+    if (!accountId || !Number.isFinite(balanceAmount)) {
+        return res.status(400).json({ error: "Account ID and valid amount are required" });
+    }
+
     try {
-        const balance = await updateBalance(accountId, amount, updateDate);
+        const balance = await updateBalance(accountId, balanceAmount, updateDate);
+        if (!balance) {
+            return res.status(500).json({ error: "Balance update failed" });
+        }
         res.status(200).json({ balance });
     } catch (error: any) {
         res.status(500).json({ error: error.message });

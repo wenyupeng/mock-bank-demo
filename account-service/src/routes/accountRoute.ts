@@ -10,7 +10,7 @@ accountRoute.get('/:accountId', async(req:Request, res:Response)=>{
         return res.status(400).json({ message: 'Account ID is required' });
     }
     try {
-        const account = await Account.findById(accountId);
+        const account = await Account.findOne({ accountId });
         if (!account) {
             return res.status(404).json({ message: 'Account not found' });
         }
@@ -30,7 +30,10 @@ accountRoute.post('/', async(req:Request, res:Response)=>{
         const account = new Account({ accountId, accountType,createdAt,updatedAt:createdAt });
         await account.save();
         return res.status(201).json(account);
-    } catch (error) {
+    } catch (error: any) {
+        if (error.code === 11000) {
+            return res.status(409).json({ message: 'Account already exists' });
+        }
         return res.status(500).json({ message: 'Internal server error' });
     }
 });

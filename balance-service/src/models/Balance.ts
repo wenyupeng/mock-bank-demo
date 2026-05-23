@@ -4,6 +4,7 @@ const balanceSchema = new mongoose.Schema({
   accountId: {
     type: String,
     required: true,
+    unique: true,
   },
   balance: {
     type: Number,
@@ -11,6 +12,7 @@ const balanceSchema = new mongoose.Schema({
   },
   date: {
     type: Date,
+    default: Date.now,
     required: true,
   },
 });

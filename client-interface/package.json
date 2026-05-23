@@ -1,11 +1,12 @@
 {
   "name": "client-interface",
   "version": "0.1.0",
+  "description": "Next.js client for Mock Bank Demo",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "next dev --turbopack --port 3003",
     "build": "next build --no-lint",
-    "start": "next start",
+    "start": "next start --port 3003",
     "lint": "next lint"
   },
   "dependencies": {

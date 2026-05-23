@@ -1,0 +1,9 @@
+
+account-service/node_modules/*
+account-service/dist/*
+account-service/package-lock.json
+balance-service/node_modules/*
+balance-service/package-lock.json
+client-interface/node_modules/*
+client-interface/package-lock.json
+/**/.env

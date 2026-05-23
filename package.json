@@ -1,0 +1,14 @@
+{
+  "name": "mock-bank-demo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:account": "npm --prefix account-service run dev",
+    "dev:balance": "npm --prefix balance-service run dev",
+    "dev:client": "npm --prefix client-interface run dev",
+    "build": "npm --prefix account-service run build && npm --prefix balance-service run build && npm --prefix client-interface run build",
+    "start:account": "npm --prefix account-service run start",
+    "start:balance": "npm --prefix balance-service run start",
+    "start:client": "npm --prefix client-interface run start"
+  }
+}

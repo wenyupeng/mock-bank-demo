@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server';
 import { connectToDatabase } from '../../../lib/mongodb';
 import { User } from '../../../models/User';
 import {logInfo, logError} from '../../../lib/logger';
-import { log } from 'console';
 
 export async function GET() {
     logInfo('GET /api/users called');

@@ -12,7 +12,7 @@ export const getBalance = async (accountId: string) => {
             logError(`Balance for account ${accountId} not found`);
             return null;
         }
-    } catch (error) {
+    } catch (error: any) {
         logError(`Error getting balance for account ${accountId}: ${error.message}`);
         return null;
     }
@@ -22,7 +22,7 @@ export const updateBalance = async (accountId: string, balance: number, updateDa
     try {
         const updatedBalance = await Balance.findOneAndUpdate(
             { accountId },
-            { $set: { balance, updateDate } },
+            { $set: { balance, date: updateDate } },
             { new: true, upsert: true }
         );
         if (updatedBalance) {
@@ -32,7 +32,7 @@ export const updateBalance = async (accountId: string, balance: number, updateDa
             logError(`Error updating balance for account ${accountId}`);
             return null;
         }
-    } catch (error) {
+    } catch (error: any) {
         logError(`Error updating balance for account ${accountId}: ${error.message}`);
         return null;
     }
@@ -40,8 +40,11 @@ export const updateBalance = async (accountId: string, balance: number, updateDa
 
 export const createBalance = async (accountId: string, balance: number, createdDate: Date) => {
     try {
-        const newBalance = new Balance({ accountId, balance, createdDate,updateDate:createdDate });
-        const savedBalance = await newBalance.save();
+        const savedBalance = await Balance.findOneAndUpdate(
+            { accountId },
+            { $setOnInsert: { accountId }, $set: { balance, date: createdDate } },
+            { new: true, upsert: true }
+        );
         if (savedBalance) {
             logInfo(`Balance for account ${accountId} created`);
             return savedBalance;
@@ -49,7 +52,7 @@ export const createBalance = async (accountId: string, balance: number, createdD
             logError(`Error creating balance for account ${accountId}`);
             return null;
         }
-    } catch (error) {
+    } catch (error: any) {
         logError(`Error creating balance for account ${accountId}: ${error.message}`);
         return null;
     }
